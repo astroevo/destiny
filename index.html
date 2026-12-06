@@ -668,6 +668,7 @@ $('cNoTime').addEventListener('change', function(){
 $('calcBtn').addEventListener('click', async function(){
   var noTime = $('cNoTime').checked;
   if (noTime) $('cTime').value = '12:00';
+  if (!noTime && !$('cTime').value) { msg('Add your time of birth, or tick "I do not know my birth time".'); $('cTime').focus(); return; }
   var p = readPerson('c', 'your');
   if (!p) return;
   msg('Calculating...');
